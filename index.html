@@ -377,6 +377,11 @@ footer{margin-top:62px;text-align:center;padding:26px 0;border-top:1px solid rgb
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important;}html{scroll-behavior:auto;}}
 [hidden]{display:none!important;}
+/* inside a stage the story comes first: no big title above it */
+body.in-stage .story-header{display:none;}
+body.in-stage .sv-top{padding:12px 112px 0 0;min-height:66px;}
+.btn-home-mini{gap:5px;}
+@media(max-width:519px){.btn-home-mini{width:44px;padding:0!important;justify-content:center;font-size:1.15rem;}.btn-home-mini .w{display:none;}body.in-stage .sv-top{padding-right:56px;}}
 /* touch sizes: every control at least 44px (fingers on school tablets) */
 .btn-home-mini{padding:0 14px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;}
 .btn-hub{min-height:44px;display:inline-flex;align-items:center;justify-content:center;}
@@ -389,7 +394,7 @@ footer{margin-top:62px;text-align:center;padding:26px 0;border-top:1px solid rgb
 <div class="starfield" id="starfield"></div>
 <div class="page">
 
-  <a class="btn-home-mini" href="https://herosproof.com/" aria-label="Home / ホーム">🏠 ホーム</a>
+  <a class="btn-home-mini" href="https://herosproof.com/" aria-label="Home / ホーム">🏠<span class="w">ホーム</span></a>
   <div class="story-header">
     <img class="hp-logo" src="logo.png" alt="Hero's Proof" onerror="this.style.display='none'">
     <p class="story-eyebrow">✦ Hero's Proof · 勇者の証 ✦</p>
@@ -440,7 +445,7 @@ footer{margin-top:62px;text-align:center;padding:26px 0;border-top:1px solid rgb
   </section>
 
   <div class="hub-row"><a href="https://herosproof.com/" class="btn-hub">🏠 Home / ホーム</a></div>
-  <footer><p class="footer-text">Hero's Proof <span>勇者の証</span><br>Made with 💜 for elementary English learners · 小学生の英語学習のために</p></footer>
+  <footer><p class="footer-text">Hero's Proof <span>勇者の証</span><br>Made with 💜 for English learners, Grade 5 and up · 小学5年生からの英語学習のために</p></footer>
 
   <!-- ══ INTRO POPUP (shown on open) ══ -->
   <div class="intro-modal" id="intro-modal" role="dialog" aria-modal="true" aria-labelledby="intro-title">
@@ -1993,6 +1998,17 @@ function buildBoss(){
   paint();
   /* the START tap is the user gesture that lets audio autoplay */
   startBtn.addEventListener('click',()=>{modal.classList.add('hide');playBgm();});
+  /* players who have been here before skip the welcome popup; music starts at their first tap */
+  if(store.get('last')!=null){
+    modal.classList.add('hide');
+    document.addEventListener('click',e=>{if(!e.target.closest('#bgm-toggle'))playBgm();},{once:true});
+    /* the home page's つづきから button opens the last stage directly */
+    if(/[?&]continue\b/.test(location.search)){
+      const st=STAGES.find(x=>x.id===store.get('last'));
+      if(st&&isUnlocked(STAGES.indexOf(st)))openStage(st);
+      history.replaceState(null,'',location.pathname);
+    }
+  }
 })();
 
 /* ════════ TEACHER RESET (hidden) ════════
