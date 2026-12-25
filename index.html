@@ -50,7 +50,7 @@ ruby rt{font-family:'Zen Maru Gothic','Kosugi Maru',sans-serif;font-size:.52em;c
 .stage-name .jp{display:block;font-family:'Zen Maru Gothic','Kosugi Maru',sans-serif;font-size:.92rem;font-weight:700;color:var(--text-soft);margin-top:2px;text-shadow:0 0 5px #f5eedc,0 0 9px #f5eedc;}
 .stage-gram{font-family:'Zen Maru Gothic','Kosugi Maru',sans-serif;font-size:.86rem;font-weight:700;color:#5c2810;margin-top:9px;line-height:1.6;text-shadow:0 0 5px #f5eedc,0 0 9px #f5eedc;}
 .stage-stars{margin-top:11px;font-size:1.1rem;letter-spacing:.12em;position:relative;z-index:2;text-shadow:0 1px 4px rgba(0,0,0,.55);}
-.stage-stars .off{opacity:.4;}
+.stage-stars .off{opacity:.55;filter:grayscale(1) brightness(1.15);}
 /* dark gradient behind the stars so they pop against the cream card */
 .stage-card::after{content:'';position:absolute;left:0;right:0;bottom:0;height:62px;background:linear-gradient(180deg,rgba(20,12,38,0),rgba(20,12,38,.32) 45%,rgba(20,12,38,.6));pointer-events:none;}
 
@@ -230,7 +230,7 @@ body.in-stage .page{padding-bottom:calc(var(--dock-h,72px) + 46px);}
 @keyframes micRipple{0%{opacity:.85;transform:scale(1);}100%{opacity:0;transform:scale(1.45);}}
 
 /* ── sticky goal banner + voice popup + universal press feedback ── */
-.stage-goal{position:sticky;top:6px;z-index:80;background:linear-gradient(180deg,#fdf6e2,#f6ecd4);}
+.stage-goal{background:linear-gradient(180deg,#fdf6e2,#f6ecd4);}
 button:active{transform:scale(.94);}
 .voice-pop{position:fixed;inset:0;z-index:9000;background:rgba(60,40,10,.35);display:flex;align-items:center;justify-content:center;padding:20px;animation:vpfade .18s ease;}
 @keyframes vpfade{from{opacity:0;}to{opacity:1;}}
@@ -371,20 +371,25 @@ footer{margin-top:62px;text-align:center;padding:26px 0;border-top:1px solid rgb
   .stage-name{font-size:1.4rem;}
   .stage-name .jp{font-size:1.02rem;}
   .stage-gram{font-size:.96rem;}
-  .stage-goal{top:10px;}
   .stage-goal .goal-text{font-size:1.14rem;}
   .scene-divider{font-size:1.08rem;}
   .boss-q,.quest-title{font-size:1.12rem;}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important;}html{scroll-behavior:auto;}}
 [hidden]{display:none!important;}
+/* touch sizes: every control at least 44px (fingers on school tablets) */
+.btn-home-mini{padding:0 14px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;}
+.btn-hub{min-height:44px;display:inline-flex;align-items:center;justify-content:center;}
+.bgm-toggle{width:44px;height:44px;}
+.bgm-vol{height:44px;background:transparent;}
+.btn-back,.vn-btn{min-height:44px;}
 </style>
 </head>
 <body>
 <div class="starfield" id="starfield"></div>
 <div class="page">
 
-  <a class="btn-home-mini" href="https://herosproof.github.io" aria-label="Home / ホーム">🏠 ホーム</a>
+  <a class="btn-home-mini" href="https://herosproof.com/" aria-label="Home / ホーム">🏠 ホーム</a>
   <div class="story-header">
     <img class="hp-logo" src="logo.png" alt="Hero's Proof" onerror="this.style.display='none'">
     <p class="story-eyebrow">✦ Hero's Proof · 勇者の証 ✦</p>
@@ -434,7 +439,7 @@ footer{margin-top:62px;text-align:center;padding:26px 0;border-top:1px solid rgb
     <div class="room" id="room-boss"><div class="panel-cream" id="boss-panel"></div></div>
   </section>
 
-  <div class="hub-row"><a href="https://herosproof.github.io" class="btn-hub">🏠 Home / ホーム</a></div>
+  <div class="hub-row"><a href="https://herosproof.com/" class="btn-hub">🏠 Home / ホーム</a></div>
   <footer><p class="footer-text">Hero's Proof <span>勇者の証</span><br>Made with 💜 for elementary English learners · 小学生の英語学習のために</p></footer>
 
   <!-- ══ INTRO POPUP (shown on open) ══ -->
