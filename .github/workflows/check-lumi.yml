@@ -1,0 +1,16 @@
+name: Check Lumi's pronunciation
+on:
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          pip install numpy requests phonemizer transformers torch --extra-index-url https://download.pytorch.org/whl/cpu
+          sudo apt-get update && sudo apt-get install -y ffmpeg espeak-ng
+      - run: python -u check_lumi.py
