@@ -1,0 +1,67 @@
+{
+  "_help": "Dialogue for the per-scene voice tracks. Narration is NOT voiced. Each line: [who, text, pause-after-in-seconds (optional)]. Words in [brackets] are acting directions and are not spoken. Edit a line and re-run the 'Generate Story Mode scenes' workflow: only changed lines are recorded again.",
+  "voices": {
+    "Lumi": {"id": "iIPqKwQuoACVblElW7Zo", "name": "Lumi the Witch"},
+    "Girl Hero": {"id": "JTlYtJrcTzPC71hMLOxo", "name": "Yuki"},
+    "Boy Hero": {"id": "jJg2C5aupSd4j4Rf12ds", "name": "Karasu"},
+    "Both Heroes": {"mix": ["Girl Hero", "Boy Hero"]}
+  },
+  "scenes": {
+    "Stage 1 Scene 1": [
+      ["Boy Hero", "[surprised] I have a cape."],
+      ["Lumi", "[excited] Welcome to my world! These are the four areas: Castle, Forest, Mountain, and Sky!", 0.9],
+      ["Lumi", "To seal the cracks, I need five magic crystals. I already have the purple crystal! You must find the other four. Each area's guardian protects one."],
+      ["Boy Hero", "[curious] You have the purple crystal. Lumi, are you a guardian?"],
+      ["Lumi", "[warmly] Yes, that's right. The other Guardians are my friends. We will help them. You'll meet many people along the way. Work together, heroes! ... [surprised] Wait. I don't know your names. Can you introduce yourselves?", 0.7],
+      ["Girl Hero", "[confidently] Hello! I am a hero. I like volleyball and skiing. Nice to meet you!", 0.7],
+      ["Boy Hero", "[quietly] I am a hero, too. I like games and the piano. ... [nervous] I am a little scared.", 0.7],
+      ["Lumi", "[gently] That's alright. Honesty is good."]
+    ],
+    "Stage 1 Scene 2": [
+      ["Lumi", "[excited] Now, before we go — Hero Check time! It's a little test. I have three questions. Show me your hero power!"],
+      ["Girl Hero", "[whispers] A test?! Already?!", 0.35],
+      ["Boy Hero", "[whispers] Tests follow us everywhere...", 0.8],
+      ["Lumi", "[cheerfully] Question one! Can you run?"],
+      ["Girl Hero", "[confidently] Yes, I can! I can run fast. I can ski, too. I do cross-country skiing in winter!", 0.7],
+      ["Lumi", "[cheerfully] Question two! Can you jump?"],
+      ["Boy Hero", "[excited] Yes, I can! Watch! [long pause] [groans] Ow."],
+      ["Girl Hero", "[laughs] Are you okay?"],
+      ["Boy Hero", "[embarrassed] ...Yes, I am. My cape is not okay.", 0.8],
+      ["Lumi", "[cheerfully] Last question! Can you fly?"],
+      ["Both Heroes", "No, we can't!"],
+      ["Lumi", "Oh, I see! I can fly. I can do the big magic. [warmly] Your job is different: you can talk to people, you can help them, and you are kind. That's hero work, too.", 0.9],
+      ["Lumi", "[excited] Are you ready?"],
+      ["Both Heroes", "[excited] Yes, we are!"],
+      ["Lumi", "[excited] Let's… GO!!"]
+    ],
+    "Stage 2 Scene 1": [
+      ["Lumi", "[cheerfully] This is Mimic. He is the guardian of the Castle Area. He lives in the treasure room. He loves gold — [chuckles] and naps.", 0.8],
+      ["Lumi", "[warmly] This is Golem. He is the guardian of the Forest Area. He is very big, and very kind.", 0.8],
+      ["Lumi", "[proudly] This is Dragon. She is the guardian of the Mountain Area. She is proud and strong. She loves steak more than anything... except her baby dragons."],
+      ["Boy Hero", "[nervous] Is she scary?"],
+      ["Lumi", "[laughs] No, she isn't scary. She is a good mama. The Dracoknight helps her with the baby dragons. They are very cute. They are like pets. [mischievously] Pet dragons."],
+      ["Boy Hero", "[curious] Oh, I see... Lumi, do you have a pet?"],
+      ["Lumi", "[excited] Not yet! I want a cat for my birthday. A black one. [mischievously] I already have plans.", 0.9],
+      ["Lumi", "[serious] The last guardian is General Winter. He is the guardian of the Sky Area. He is quiet and cool. He is the strongest of the four."],
+      ["Girl Hero", "[curious] Were you always the purple crystal's guardian?", 0.8],
+      ["Lumi", "[softly] Not always. [pause] ...That's a story for later."]
+    ],
+    "Stage 2 Scene 2": [
+      ["Lumi", "[excited] Okay! Guardian quiz! Who loves gold — and naps?"],
+      ["Boy Hero", "[excited] Mimic!"],
+      ["Lumi", "[cheerfully] Who is very big and very kind?"],
+      ["Girl Hero", "[excited] Golem!"],
+      ["Lumi", "[cheerfully] Who loves steak — and her baby dragons?"],
+      ["Both Heroes", "[excited] Dragon!"],
+      ["Lumi", "[excited] Last one! Who is the strongest of the four?"],
+      ["Boy Hero", "[excited] General Winter! [smugly] ...This quiz is easy."],
+      ["Lumi", "[excited] Perfect score! You know my friends now. [serious] Okay — real talk time.", 0.8],
+      ["Girl Hero", "[curious] So what's the problem?", 1.2],
+      ["Lumi", "[sad] ...It's my fault. My magic was too strong. I made the cracks.", 1.0],
+      ["Girl Hero", "[gently] You're not alone now. We're a team.", 0.8],
+      ["Lumi", "[softly] ...Thanks. [determined] Okay. Mimic first. He's hungry — too hungry, even for him."],
+      ["Boy Hero", "[nervous] How hungry is \"too hungry\"?"],
+      ["Lumi", "[mischievously] You'll see. [excited] You two are ready. Let's go to the Castle Area now!"]
+    ]
+  }
+}

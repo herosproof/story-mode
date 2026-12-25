@@ -1,0 +1,44 @@
+name: Generate Story Mode scenes
+# Records the dialogue in scene_voice_script.json and joins it into one track per scene.
+# Uses the same ELEVEN_API_KEY secret as "Generate Story Mode voice".
+
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: 'Which stage, for example "Stage 1" (blank = every stage in the script)'
+        default: ""
+        type: string
+
+permissions:
+  contents: write
+
+concurrency: scene-voice
+
+jobs:
+  scenes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install tools
+        run: |
+          pip install requests
+          command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - name: Record and join
+        env:
+          ELEVEN_API_KEY: ${{ secrets.ELEVEN_API_KEY }}
+          ONLY: ${{ inputs.only }}
+        run: python -u gen_scene_voice.py --only "$ONLY" --check
+      - name: Save the recordings
+        if: always()
+        run: |
+          git config user.name "hp-voice-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add voice/scenes assets/audio
+          git diff --cached --quiet && exit 0
+          git commit -m "🎙️ Add Story Mode scene voices"
+          git pull --rebase
+          git push
