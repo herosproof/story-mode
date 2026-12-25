@@ -1,0 +1,29 @@
+name: Retake some of Lumi's clips
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: lumi
+jobs:
+  retake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          pip install numpy requests faster-whisper phonemizer transformers torch --extra-index-url https://download.pytorch.org/whl/cpu
+          sudo apt-get update && sudo apt-get install -y ffmpeg espeak-ng
+      - env:
+          ELEVEN_API_KEY: ${{ secrets.ELEVEN_API_KEY }}
+        run: python -u gen_retakes.py
+      - run: |
+          git config user.name "hp-voice-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A voice/lumi
+          git diff --cached --quiet && exit 0
+          git commit -m "🎙️ Retake some of Lumi's clips"
+          git pull --rebase
+          git push
