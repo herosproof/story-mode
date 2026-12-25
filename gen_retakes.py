@@ -40,6 +40,19 @@ for rnd in range(5):
                 r = full(k, x, say[k])
                 if r[0] > best.get(k, (-1,))[0]: best[k] = r
     print("round", rnd + 1, "left", len(todo), "credits", g.spent, flush=True)
+for k, m in R.get("variants", {}).items():   # stubborn words: try several spellings and directions
+    want, top = m["want"], None
+    for v in m["says"]:
+        for take in range(2):
+            pre, w = (v.split("|") + [""])[:2] if "|" in v else ("", v)
+            keep, g.STYLE = g.STYLE, pre or g.STYLE
+            pads = random.sample([x for x in L if x.startswith("word_") and 3 < len(L[x]) < 8 and "~" not in L[x]], 3)
+            parts = g.read_list([g.spoken(L[pads[0]]), w, g.spoken(L[pads[1]]), w, g.spoken(L[pads[2]])]); g.STYLE = keep
+            for x in ([parts[1], parts[3]] if parts else []):
+                x = g.tidy(x); p = tmp / "v.mp3"; g.save(x, p); got = c.ipa(p); h, heard = g.hear(x, m["text"]); s = .7 * close(want, got) + .3 * h
+                print(f"VAR {k} [{v}] {s:.2f} {got} <{heard}>", flush=True)
+                if top is None or s > top[0]: top = (s, x, v, got)
+    g.save(top[1], V / f"{k}.mp3"); print("VAR pick", k, top[2], top[3], round(top[0], 2), flush=True)
 for k in keys:
     old = g.pcm((V / f"{k}.mp3").read_bytes()); o = full(k, old, say[k]); n = best.get(k)
     use = n and (k in R["must"] or n[0] > o[0] + .1)

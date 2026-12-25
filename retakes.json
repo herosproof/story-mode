@@ -1,36 +1,31 @@
 {
- "must": {
-  "word_cute": {
-   "want": "kjuːt"
-  },
+ "must": {},
+ "maybe": [],
+ "after": "",
+ "shout": {},
+ "variants": {
   "word_drawing": {
-   "want": "dɹɔːɪŋ"
+   "want": "dɹɔːɪŋ",
+   "text": "drawing",
+   "says": [
+    "[cheerfully] [American accent] |drawing",
+    "[cheerfully] [American accent] |draw-ing",
+    "draw-wing",
+    "draw ing",
+    "drawing",
+    "[cheerfully] [American accent] |drah-ing"
+   ]
   },
-  "word_eat_ate": {
-   "say": "eat, eight",
-   "want": "iːteɪt"
-  },
-  "word_draw": {
-   "want": "dɹɔː"
-  }
- },
- "maybe": "auto",
- "after": "ghana",
- "shout": {
-  "ready": {
-   "say": "[excited] Ready?",
-   "check": "Ready?",
-   "max": 1.05
-  },
-  "go": {
-   "say": "[excited] Go!",
-   "check": "Go!",
-   "max": 1.0
-  },
-  "lets_go": {
-   "say": "[excited] Let's... [shouting happily] GO!!",
-   "check": "Let's go!",
-   "max": 2.6
+  "word_cute": {
+   "want": "kjuːt",
+   "text": "cute",
+   "says": [
+    "cute",
+    "[cheerfully] [American accent] |cute",
+    "kyoot",
+    "cute!",
+    "[cheerfully] [American accent] |kyute"
+   ]
   }
  }
 }
