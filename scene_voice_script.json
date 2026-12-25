@@ -47,7 +47,7 @@
     "Stage 1 Scene 2": [
       ["Lumi", "[excited] Now, before we go — Hero Check time! It's a little test. I have three questions. Show me your hero power!"],
       ["Girl Hero", "[whispers] A test?! Already?!", 0.35],
-      ["Boy Hero", "[whispers] Tests follow us everywhere...", 0.8],
+      ["Boy Hero", "[softly] Tests... follow us everywhere...", 0.8],
       ["Lumi", "[cheerfully] Question one! Can you run?"],
       ["Girl Hero", "[confidently] Yes, I can! I can run fast. I can ski, too. I do cross-country skiing in winter!", 0.7],
       ["Lumi", "[cheerfully] Question two! Can you jump?"],
@@ -77,9 +77,9 @@
       ["Lumi", "[excited] Okay! Guardian quiz! Who loves gold — and naps?"],
       ["Boy Hero", "[excited] Mimic!"],
       ["Lumi", "[cheerfully] Who is very big and very kind?"],
-      ["Girl Hero", "[excited] Golem!"],
+      ["Girl Hero", "[clear American accent] [excited] Golem!"],
       ["Lumi", "[cheerfully] Who loves steak — and her baby dragons?"],
-      ["Both Heroes", "[excited] Dragon!"],
+      ["Both Heroes", "[clear American accent] [excited] Dragon!"],
       ["Lumi", "[excited] Last one! Who is the strongest of the four?"],
       ["Boy Hero", "[excited] General Winter! [smugly] ...This quiz is easy."],
       ["Lumi", "[excited] Perfect score! You know my friends now. [serious] Okay — real talk time.", 0.8],
@@ -174,11 +174,11 @@
       ["Fairy", "Hello, hello! Are you new? I check on everyone in this forest, every day! Do you like my forest?"],
       ["Girl Hero", "Yes, I do! It's beautiful! ...Are you busy?"],
       ["Fairy", "Very busy! The forest is big, and I am small! ...And I am worried about Golem."],
-      ["Girl Hero", "Golem? The guardian?"],
+      ["Girl Hero", "[clear American accent] [curious] Golem? The guardian?"],
       ["Fairy", "Yes. He isn't himself. He throws rocks at the trees, all day, every day. He doesn't sleep. I watch him every night."],
       ["Girl Hero", "We can help him! That's why we are here!"],
       ["Fairy", "[excited] Really?! Then hurry! See you later!", 1.0],
-      ["Boy Hero", "Um... hello. Are you the Elf?"],
+      ["Boy Hero", "[clear American accent] [nervous] Um... hello. Are you the Elf?"],
       ["Elf", "Yes, I am. And you are a hero from another world. You like cats and shogi. You play games at night — sometimes too late."],
       ["Boy Hero", "[surprised] How do you know that?!"],
       ["Elf", "I know many things. I don't forget anything."],
@@ -203,7 +203,7 @@
       ["Boy Hero", "He doesn't sleep. He doesn't talk. The Fairy watches him every night — she is worried."],
       ["Lumi", "That's not my Golem. The real Golem plants flowers, waters them every day, carries little animals across the river."],
       ["Lumi", "Like Mimic, I can fix him. But he's too big for just light. His spell needs a seed — the happiest one in this forest. Who has a happy seed?", 0.75],
-      ["Both Heroes", "The Elf!"]
+      ["Both Heroes", "[clear American accent] [excited] The Elf!"]
     ],
     "Stage 6 Scene 1": [
       ["Girl Hero", "Miss Elf, can you help us? Do you have a happy seed?"],
@@ -272,7 +272,7 @@
       ["Dracoknight", "And you? You look hungry."],
       ["Boy Hero", "I want to go home with everyone smiling. ...Also, I want to eat steak. Is that a good answer too?"],
       ["Dracoknight", "[slowly] That is a very good answer."],
-      ["Lumi", "Then we bring the one thing she can never refuse. Innkeeper, I'd like your best steak, please."],
+      ["Lumi", "Then we bring the one thing she can never refuse. Innkeeper, I'd like your best steak, please.", 0.55, 2],
       ["Mountain Innkeeper", "[confidently] Give me two hours. I make the best steak on this mountain!"]
     ],
     "Stage 8 Scene 2": [
@@ -305,7 +305,7 @@
       ["Lumi", "[annoyed] ...Yes, I made them. It was one experiment. It was an accident!"],
       ["Water Mage", "We heard. Everyone heard. It's okay, Lumi. We know you didn't want to make the cracks."],
       ["Wind Mage", "[warmly] Don't worry — she is strong. But... she doesn't think first sometimes."],
-      ["Girl Hero", "Do you all know Lumi?"],
+      ["Girl Hero", "[clear American accent] Do you all know Lumi?"],
       ["Thunder Mage", "Yes. She always followed us around here when she was little. She asked many questions. She was very cute. She always danced and sang songs.", 0.75],
       ["Fire Mage", "[playfully] Swish swish! Whoosh whoosh! Lumi's wand goes left and right—"],
       ["Lumi", "[embarrassed] Stop, stop! I was six!"],
@@ -371,7 +371,7 @@
       ["Lumi", "[dramatically] Stars above — hear EVERYONE'S heart — SHINE!", 1.0],
       ["Boy Hero", "[softly] Will we see you again?"],
       ["Lumi", "[warmly] My dream is to travel the world and spread courage and kindness. Your world counts too. Besides — you know where to find me. Maybe in a book?", 0.75],
-      ["Lumi", "[gently] Your Hero's Proof. So you don't forget. Now — go."]
+      ["Lumi", "[gently] Your Hero's Proof. So you don't forget. [short pause] Now... GO."]
     ]
   }
 }

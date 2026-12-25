@@ -64,6 +64,7 @@ def check(path, text):
     slow = info.duration / max(1, len(want))
     flag = "DIFF" if score < 0.9 or (slow > 1.0 and len(want) > 3) else "ok"
     print(f"  CHECK {flag} {score:.2f} {info.duration:.1f}s {path.name}: want <{' '.join(want)}> heard <{heard}>")
+    return score
 
 
 def build(scene, rows):
@@ -110,9 +111,23 @@ def main():
                     chars += len(text)
                     if not a.dry_run:
                         record(p, vid, text)
+                    fresh = True
+                else:
+                    fresh = False
                 if a.check and not a.dry_run:
                     try:
-                        check(p, text)
+                        best = check(p, text)
+                        for _ in range(4):          # unclear new line: try again, keep the clearest
+                            if not fresh or best >= 0.9:
+                                break
+                            tmp = p.with_suffix(".try.mp3")
+                            record(tmp, vid, text)
+                            score = check(tmp, text)
+                            if score > best:
+                                best = score
+                                tmp.replace(p)
+                            else:
+                                tmp.unlink()
                     except Exception as e:   # a failed check must never stop the recording
                         print(f"  CHECK skipped {p.name}: {e}")
             rows.append((paths, more[0] if more else GAP))
