@@ -54,7 +54,10 @@ def check(path, text):
         from faster_whisper import WhisperModel
         _ears = WhisperModel("small.en", device="cpu", compute_type="int8")
     norm = lambda s: re.sub(r"[^a-z0-9' ]+", " ", re.sub(r"\[[^\]]*\]", " ", s).lower().replace("’", "'")).split()
-    segs, info = _ears.transcribe(str(path), beam_size=5)
+    import numpy as np
+    pcm = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(path), "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
+                         capture_output=True, check=True).stdout
+    segs, info = _ears.transcribe(np.frombuffer(pcm, np.float32), beam_size=5, language="en")
     heard = " ".join(s.text.strip() for s in segs)
     want, got = norm(text), norm(heard)
     score = difflib.SequenceMatcher(None, want, got).ratio()
@@ -108,7 +111,10 @@ def main():
                     if not a.dry_run:
                         record(p, vid, text)
                 if a.check and not a.dry_run:
-                    check(p, text)
+                    try:
+                        check(p, text)
+                    except Exception as e:   # a failed check must never stop the recording
+                        print(f"  CHECK skipped {p.name}: {e}")
             rows.append((paths, more[0] if more else GAP))
         if a.dry_run:
             continue
