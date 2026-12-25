@@ -1,0 +1,29 @@
+name: Voice audition
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audition:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          pip install requests faster-whisper numpy
+          command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - env:
+          ELEVEN_API_KEY: ${{ secrets.ELEVEN_API_KEY }}
+        run: python -u gen_audition.py
+      - if: always()
+        run: |
+          git config user.name "hp-voice-bot"
+          git config user.email "actions@users.noreply.github.com"
+          mkdir -p voice/audition
+          git add -A voice/audition
+          git diff --cached --quiet && exit 0
+          git commit -m "🎙️ Add voice audition clips"
+          git pull --rebase
+          git push
