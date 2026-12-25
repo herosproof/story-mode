@@ -7,7 +7,7 @@ import numpy as np, requests
 VOICE = "iIPqKwQuoACVblElW7Zo"  # Lumi the Witch
 OUT = pathlib.Path("voice/audition")
 LINES = json.load(open("voice_audition.json", encoding="utf-8"))
-STYLE = "[clearly] [cheerfully] "
+STYLE = "[cheerfully] "  # not "[clearly]": the models clear their throat!
 SR = 44100
 
 
