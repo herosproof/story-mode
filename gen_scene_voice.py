@@ -8,7 +8,7 @@ text or voice changes, so re-running is safe and doesn't spend credits twice.
 
     python gen_scene_voice.py [--only "Stage 1"] [--check] [--dry-run]
 """
-import argparse, hashlib, json, os, pathlib, re, subprocess, sys, time
+import argparse, difflib, hashlib, json, os, pathlib, re, subprocess, sys, time
 
 API = "https://api.elevenlabs.io/v1"
 MODEL, STABILITY = "eleven_v3", 0.5
@@ -21,8 +21,9 @@ def ffmpeg(*args):
     subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", *map(str, args)], check=True)
 
 
-def line_path(slug, i, voice_id, text):
-    h = hashlib.sha1(f"{MODEL}|{STABILITY}|{voice_id}|{text}".encode()).hexdigest()[:8]
+def line_path(slug, i, voice_id, text, take=1):
+    extra = f"|take{take}" if take != 1 else ""
+    h = hashlib.sha1(f"{MODEL}|{STABILITY}|{voice_id}|{text}{extra}".encode()).hexdigest()[:8]
     return LINES / f"{slug}_{i:02d}_{h}.mp3"
 
 
@@ -43,19 +44,23 @@ def record(path, voice_id, text):
     sys.exit(f"Could not record {path.name}: {r.status_code} {r.text[:300]}")
 
 
+_ears = None
+
+
 def check(path, text):
-    """Listen back with speech-to-text and print any line that sounds different."""
-    import requests
-    with open(path, "rb") as f:
-        r = requests.post(f"{API}/speech-to-text", headers={"xi-api-key": os.environ["ELEVEN_API_KEY"]},
-                          data={"model_id": "scribe_v1", "language_code": "en", "tag_audio_events": "false"},
-                          files={"file": f}, timeout=120)
-    if r.status_code != 200:
-        print(f"  CHECK unavailable: {r.status_code} {r.text[:160]}")
-        return
-    norm = lambda s: re.sub(r"[^a-z0-9' ]+", " ", re.sub(r"\[[^\]]*\]|\([^)]*\)", " ", s).lower().replace("’", "'")).split()
-    heard = r.json().get("text", "")
-    print(f"  CHECK {'ok  ' if norm(heard) == norm(text) else 'DIFF'} {path.name}: {heard}")
+    """Listen back with a free speech-to-text model; print lines that sound different or oddly slow."""
+    global _ears
+    if _ears is None:
+        from faster_whisper import WhisperModel
+        _ears = WhisperModel("small.en", device="cpu", compute_type="int8")
+    norm = lambda s: re.sub(r"[^a-z0-9' ]+", " ", re.sub(r"\[[^\]]*\]", " ", s).lower().replace("’", "'")).split()
+    segs, info = _ears.transcribe(str(path), beam_size=5)
+    heard = " ".join(s.text.strip() for s in segs)
+    want, got = norm(text), norm(heard)
+    score = difflib.SequenceMatcher(None, want, got).ratio()
+    slow = info.duration / max(1, len(want))
+    flag = "DIFF" if score < 0.9 or (slow > 1.0 and len(want) > 3) else "ok"
+    print(f"  CHECK {flag} {score:.2f} {info.duration:.1f}s {path.name}: want <{' '.join(want)}> heard <{heard}>")
 
 
 def build(scene, rows):
@@ -91,20 +96,20 @@ def main():
             continue
         slug = "s" + "-".join(re.findall(r"\d+", scene))
         rows, keep = [], set()
-        for i, (who, text, *gap) in enumerate(lines, 1):
+        for i, (who, text, *more) in enumerate(lines, 1):
             paths = []
             for w in voices[who].get("mix", [who]):
                 vid = voices[w]["id"]
-                p = line_path(slug, i, vid, text)
+                p = line_path(slug, i, vid, text, more[1] if len(more) > 1 else 1)
                 paths.append(p)
                 keep.add(p.name)
                 if not p.exists():
                     chars += len(text)
                     if not a.dry_run:
                         record(p, vid, text)
-                        if a.check:
-                            check(p, text)
-            rows.append((paths, gap[0] if gap else GAP))
+                if a.check and not a.dry_run:
+                    check(p, text)
+            rows.append((paths, more[0] if more else GAP))
         if a.dry_run:
             continue
         for old in LINES.glob(f"{slug}_*.mp3"):

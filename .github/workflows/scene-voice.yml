@@ -25,7 +25,7 @@ jobs:
           python-version: "3.12"
       - name: Install tools
         run: |
-          pip install requests
+          pip install requests faster-whisper
           command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
       - name: Record and join
         env:
