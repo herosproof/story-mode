@@ -7,7 +7,7 @@ import gen_lumi as g, check_lumi as c
 from phonemizer.backend import EspeakBackend
 gb = EspeakBackend("en-gb", with_stress=False)
 R = json.load(open("retakes.json", encoding="utf-8")); L = g.LINES
-V = pathlib.Path("voice/lumi"); tmp = pathlib.Path(tempfile.mkdtemp())
+V = g.OUT; tmp = pathlib.Path(tempfile.mkdtemp())
 def close(want, got):
     a, b = c.fold(want), c.fold(got)
     return difflib.SequenceMatcher(None, a, b).ratio() - .15 * max(0, b.count("ɹ") - a.count("ɹ"))
@@ -15,7 +15,7 @@ def wants(k):
     m = R["must"].get(k)
     if m and m.get("want"): return [m["want"]]
     t = g.spoken(L[k])
-    return [c.want(t), re.sub(r"\s", "", gb.phonemize([t.replace("→", ",")], strip=True)[0]).replace("əʊ", "oʊ")]
+    return [c.want(t)]
 def rate(k, path):
     got = c.ipa(path); return max(close(w, got) for w in wants(k)), got
 def full(k, x, say):
@@ -30,6 +30,7 @@ say = {k: R["must"].get(k, {}).get("say") or g.spoken(L[k]) for k in keys}
 best = {}
 for rnd in range(5):
     todo = [k for k in keys if best.get(k, (0, 0))[1] < .93]
+    if g.spent > 8000: break
     random.Random(rnd).shuffle(todo)
     for i in range(0, len(todo), 8):
         ks = todo[i:i + 8]
