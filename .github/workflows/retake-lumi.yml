@@ -14,16 +14,16 @@ jobs:
         with:
           python-version: "3.12"
       - run: |
-          pip install numpy requests faster-whisper phonemizer transformers torch --extra-index-url https://download.pytorch.org/whl/cpu
-          sudo apt-get update && sudo apt-get install -y ffmpeg espeak-ng
+          pip install numpy requests faster-whisper
+          sudo apt-get update && sudo apt-get install -y ffmpeg
       - env:
           ELEVEN_API_KEY: ${{ secrets.ELEVEN_API_KEY }}
-        run: python -u gen_retakes.py
+        run: python -u gen_intro.py
       - run: |
           git config user.name "hp-voice-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add -A voice/lumi
+          git add -A voice/intro_takes
           git diff --cached --quiet && exit 0
-          git commit -m "🎙️ Retake some of Lumi's clips"
-          git pull --rebase
+          git commit -m "🎙️ Story intro takes"
+          git pull --rebase origin intro-voice
           git push
