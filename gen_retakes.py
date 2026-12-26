@@ -50,6 +50,8 @@ for k, m in R.get("variants", {}).items():   # stubborn words: try several spell
             parts = g.read_list([g.spoken(L[pads[0]]), w, g.spoken(L[pads[1]]), w, g.spoken(L[pads[2]])]); g.STYLE = keep
             for x in ([parts[1], parts[3]] if parts else []):
                 x = g.tidy(x); p = tmp / "v.mp3"; g.save(x, p); got = c.ipa(p); h, heard = g.hear(x, m["text"]); s = .7 * close(want, got) + .3 * h
+                if c.fold(got)[:2] != c.fold(want)[:2]: s -= .3   # the start of the word must be right
+                if got.count('ɹ') > want.count('ɹ'): s -= .15
                 print(f"VAR {k} [{v}] {s:.2f} {got} <{heard}>", flush=True)
                 if top is None or s > top[0]: top = (s, x, v, got)
     g.save(top[1], V / f"{k}.mp3"); print("VAR pick", k, top[2], top[3], round(top[0], 2), flush=True)

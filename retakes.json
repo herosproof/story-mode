@@ -8,60 +8,35 @@
    "want": "dɹɔːɪŋ",
    "text": "drawing",
    "says": [
-    "drawing",
-    "/ˈdrɔːɪŋ/",
-    "draw-ing",
-    "[cheerfully] [slowly] |drawing"
-   ]
-  },
-  "word_great": {
-   "want": "ɡɹeɪt",
-   "text": "great",
-   "says": [
-    "great",
-    "great!",
-    "/ɡreɪt/",
-    "[warmly] |great"
-   ]
-  },
-  "word_listen": {
-   "want": "lɪsən",
-   "text": "listen",
-   "says": [
-    "listen",
-    "listen!",
-    "/ˈlɪsən/",
-    "[warmly] |listen"
-   ]
-  },
-  "word_love": {
-   "want": "lʌv",
-   "text": "love",
-   "says": [
-    "love",
-    "/lʌv/",
-    "[warmly] |love",
-    "love!"
-   ]
-  },
-  "word_okinawa": {
-   "want": "oʊkɪnɑːwə",
-   "text": "Okinawa",
-   "says": [
-    "Okinawa",
-    "/ˌoʊkɪˈnɑːwə/",
-    "Oh-kee-nah-wah",
-    "[warmly] |Okinawa"
+    "draw. ing",
+    "/ˈdrɑː.ɪŋ/",
+    "drah-ing",
+    "/ˈdrɔːwɪŋ/",
+    "draw-wing",
+    "[strong American accent] [cheerfully] |/ˈdrɑɪŋ/",
+    "dra-ing"
    ]
   },
   "word_call": {
    "want": "kɔːl",
    "text": "call",
    "says": [
-    "call",
-    "/kɔːl/",
-    "[warmly] |call",
-    "call!"
+    "/kɑːl/",
+    "kahl",
+    "/kɒl/",
+    "kall",
+    "caull",
+    "[strong American accent] [cheerfully] |/kɑl/"
+   ]
+  },
+  "word_okinawa": {
+   "want": "oʊkinɑːwə",
+   "text": "Okinawa",
+   "says": [
+    "Okee-nahwa",
+    "/okinaːwa/",
+    "/ˌoʊkiˈnɑːwə/",
+    "おきなわ"
    ]
   }
  }
