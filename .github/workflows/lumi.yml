@@ -1,10 +1,16 @@
 name: Record Lumi's words
-# Records any line in lumi_lines.json that has no clip in voice/lumi yet.
+# Side branch: American Lumi reads the word book. Clips go to voice/lumi-us, never over voice/lumi.
 on:
   workflow_dispatch:
 permissions:
   contents: write
-concurrency: lumi
+concurrency: lumi-us
+env:
+  LUMI_VOICE: E7m2Gg88qMxBh3JNjIIS
+  LUMI_MODEL: eleven_v4
+  LUMI_OUT: voice/lumi-us
+  LUMI_LINES: lumi_us_lines.json
+  LUMI_MAX: 17000
 jobs:
   record:
     runs-on: ubuntu-latest
@@ -15,8 +21,8 @@ jobs:
         with:
           python-version: "3.12"
       - run: |
-          pip install requests faster-whisper numpy
-          command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+          pip install requests faster-whisper numpy phonemizer transformers torch --extra-index-url https://download.pytorch.org/whl/cpu
+          sudo apt-get update && sudo apt-get install -y ffmpeg espeak-ng
       - env:
           ELEVEN_API_KEY: ${{ secrets.ELEVEN_API_KEY }}
         run: python -u gen_lumi.py
@@ -24,9 +30,12 @@ jobs:
         run: |
           git config user.name "hp-voice-bot"
           git config user.email "actions@users.noreply.github.com"
-          mkdir -p voice/lumi
-          git add -A voice/lumi
+          mkdir -p voice/lumi-us
+          git add -A voice/lumi-us
           git diff --cached --quiet && exit 0
-          git commit -m "🎙️ Record Lumi's shared practice voice"
+          git commit -m "Record American Lumi (side branch)"
           git pull --rebase
           git push
+      - if: always()
+        continue-on-error: true
+        run: python -u check_lumi.py

@@ -26,9 +26,9 @@ def score(path, t):
     r = a.count("ɹ") - b.count("ɹ")
     return s - .12 * abs(r), w, g, r
 if __name__ == "__main__":
-    L = json.load(open("lumi_lines.json", encoding="utf-8")); out = []
+    L = json.load(open(__import__("os").environ.get("LUMI_LINES", "lumi_lines.json"), encoding="utf-8")); out = []
     for k, t in L.items():
-        f = pathlib.Path("voice/lumi") / (k + ".mp3")
+        f = pathlib.Path(__import__("os").environ.get("LUMI_OUT", "voice/lumi")) / (k + ".mp3")
         if f.exists(): out.append((*score(f, spoken(t)), k))
     out.sort(key=lambda x: x[0])
     for s, w, g, r, k in out:

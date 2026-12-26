@@ -7,10 +7,10 @@ Clips go to voice/lumi/. Lines that already have a clip are skipped; to redo one
 import base64, difflib, json, os, pathlib, random, re, subprocess, time
 import numpy as np, requests
 
-VOICE, MODEL, STYLE = "iIPqKwQuoACVblElW7Zo", "eleven_v3", "[cheerfully] "
-OUT, SR = pathlib.Path("voice/lumi"), 44100
-LINES = json.load(open("lumi_lines.json", encoding="utf-8"))
-MAX_CREDITS = 45000
+VOICE, MODEL, STYLE = os.environ.get("LUMI_VOICE", "iIPqKwQuoACVblElW7Zo"), os.environ.get("LUMI_MODEL", "eleven_v3"), "[cheerfully] "
+OUT, SR = pathlib.Path(os.environ.get("LUMI_OUT", "voice/lumi")), 44100
+LINES = json.load(open(os.environ.get("LUMI_LINES", "lumi_lines.json"), encoding="utf-8"))
+MAX_CREDITS = int(os.environ.get("LUMI_MAX", 45000))
 SAY = {"~ ago": "ago", "I was ~": "I was", "You were ~": "You were", "He / She / It was ~": "He was, she was, it was", "We / They were ~": "We were, they were", "OK": "Okay",
        "a.m.": "A M", "p.m.": "P M", "P.E.": "P E", "the U.K.": "the U K"}
 SAME = [("by", "bye", "buy"), ("read", "reed"), ("two", "to", "too"), ("four", "for"), ("eight", "ate"), ("sea", "see"), ("sun", "son"), ("one", "won"), ("write", "right"), ("flower", "flour"),
@@ -99,8 +99,16 @@ def read_list(texts):
         return None
     x = pcm(data)
     if not al or len(al["characters"]) != len(prompt):
-        print("  no usable timing for this list", len(prompt), al and len(al["characters"]), flush=True)
-        return None
+        # no letter timing: cut at the longest pauses instead
+        m = level(x)
+        on = np.flatnonzero(m > max(m.max() * .03, .002))
+        gaps = np.flatnonzero(np.diff(on) > int(.2 * SR))
+        print("  no letter timing", len(prompt), al and len(al["characters"]), "pauses", len(gaps), "for", len(texts), flush=True)
+        if len(gaps) < len(texts) - 1:
+            return None
+        best = sorted(sorted(gaps, key=lambda g: on[g] - on[g + 1])[:len(texts) - 1])
+        cuts = [0] + [(on[g] + on[g + 1]) // 2 for g in best] + [len(x)]
+        return [x[a:b] for a, b in zip(cuts, cuts[1:])]
     st, en = al["character_start_times_seconds"], al["character_end_times_seconds"]
     m = level(x)
     cuts = [0]
