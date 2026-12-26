@@ -5,7 +5,7 @@
 <meta name="google" content="notranslate">
 <script src="/icons/icons.js?v=2"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="icon" type="image/png" href="favicon.png">
+<link rel="icon" type="image/png" href="/favicon.png">
 <title>Story Mode · ストーリーモード — Hero's Proof</title>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Fredoka:wght@400;500;600;700&family=Zen+Maru+Gothic:wght@400;500;700;900&family=Kosugi+Maru&display=swap" rel="stylesheet">
 <style>
@@ -389,6 +389,15 @@ body.in-stage .sv-top{padding:12px 112px 0 0;min-height:66px;}
 .bgm-vol{height:44px;background:transparent;}
 .btn-back,.vn-btn{min-height:44px;}
 </style>
+<link rel="stylesheet" href="/quest-kit/glow.css?v=1">
+<style>
+/* room for the tap glow: the picture is clipped by its own corners instead of the card's */
+.stage-card:not(.locked){overflow:visible;}.stage-card .stage-bg{border-radius:19px;}
+.stage-card:not(.locked)::before{height:auto;inset:0;border-radius:19px;z-index:1;pointer-events:none;background:linear-gradient(180deg,transparent calc(100% - 62px),rgba(20,12,38,.45));}
+.spell:not(.open){overflow:visible;}
+/* answer pieces: raised, so they look pressable */
+.q-tile{border-bottom-width:4px!important;box-shadow:0 2px 6px rgba(90,60,30,.2);}.q-tile:active{transform:translateY(2px);}
+</style>
 </head>
 <body>
 <div class="starfield" id="starfield"></div>
@@ -396,7 +405,7 @@ body.in-stage .sv-top{padding:12px 112px 0 0;min-height:66px;}
 
   <a class="btn-home-mini" href="https://herosproof.com/" aria-label="Home / ホーム">🏠<span class="w">ホーム</span></a>
   <div class="story-header">
-    <img class="hp-logo" src="logo.png" alt="Hero's Proof" onerror="this.style.display='none'">
+    <img class="hp-logo" src="/assets/logo.webp" alt="Hero's Proof" onerror="this.style.display='none'">
     <p class="story-eyebrow">✦ Hero's Proof · 勇者の証 ✦</p>
     <h1 class="story-title">Story Mode<span class="jp">ストーリーモード</span></h1>
   </div>
