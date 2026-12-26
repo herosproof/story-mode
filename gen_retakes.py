@@ -55,6 +55,13 @@ for k, m in R.get("variants", {}).items():   # stubborn words: try several spell
                 print(f"VAR {k} [{v}] {s:.2f} {got} <{heard}>", flush=True)
                 if top is None or s > top[0]: top = (s, x, v, got)
     g.save(top[1], V / f"{k}.mp3"); print("VAR pick", k, top[2], top[3], round(top[0], 2), flush=True)
+for f, m in R.get("takes", {}).items():   # save every take, so Marley can choose by ear
+    n = 0
+    for w in m["says"]:
+        a, b, d = m["with"]; parts = g.read_list([a, w, b, w, d])
+        for x in ([parts[1], parts[3]] if parts else []):
+            x = g.tidy(x); n += 1; p = V / "takes" / f"{f}_{n}.mp3"; p.parent.mkdir(exist_ok=True); g.save(x, p); h, heard = g.hear(x, m["text"])
+            print(f"TAKE {f}_{n} [{w}] {len(x)/g.SR:.2f}s {h:.2f} {c.ipa(p)} <{heard}>", flush=True)
 for k in keys:
     old = g.pcm((V / f"{k}.mp3").read_bytes()); o = full(k, old, say[k]); n = best.get(k)
     use = n and (k in R["must"] or n[0] > o[0] + .1)

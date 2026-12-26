@@ -3,41 +3,22 @@
  "maybe": [],
  "after": "",
  "shout": {},
- "variants": {
-  "word_drawing": {
-   "want": "dɹɔːɪŋ",
-   "text": "drawing",
+ "variants": {},
+ "takes": {
+  "okinawa": {
    "says": [
-    "draw. ing",
-    "/ˈdrɑː.ɪŋ/",
-    "drah-ing",
-    "/ˈdrɔːwɪŋ/",
-    "draw-wing",
-    "[strong American accent] [cheerfully] |/ˈdrɑɪŋ/",
-    "dra-ing"
-   ]
-  },
-  "word_call": {
-   "want": "kɔːl",
-   "text": "call",
-   "says": [
-    "/kɑːl/",
-    "kahl",
-    "/kɒl/",
-    "kall",
-    "caull",
-    "[strong American accent] [cheerfully] |/kɑl/"
-   ]
-  },
-  "word_okinawa": {
-   "want": "oʊkinɑːwə",
-   "text": "Okinawa",
-   "says": [
-    "Okee-nahwa",
+    "Okinawa",
+    "Okinawa",
+    "Okinawa",
     "/okinaːwa/",
-    "/ˌoʊkiˈnɑːwə/",
-    "おきなわ"
-   ]
+    "/ˌoʊkɪˈnɑːwə/"
+   ],
+   "with": [
+    "Osaka",
+    "Tokyo",
+    "Kyoto"
+   ],
+   "text": "Okinawa"
   }
  }
 }
