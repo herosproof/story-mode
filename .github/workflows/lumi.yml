@@ -10,11 +10,11 @@ env:
   LUMI_MODEL: eleven_v4
   LUMI_OUT: voice/lumi-us
   LUMI_LINES: lumi_us_lines.json
-  LUMI_MAX: 17000
+  LUMI_MAX: 30000
 jobs:
   record:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
