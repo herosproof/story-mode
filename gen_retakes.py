@@ -65,7 +65,7 @@ for f, m in R["shout"].items():
         data, _ = g.api(m["say"]); x = g.tidy(g.pcm(data)); h, heard = g.hear(x, m["check"]); d = len(x) / g.SR
         s = h - (.3 if d > m["max"] else 0)
         print(f"SH {f} take {i+1} {d:.2f}s {h:.2f} <{heard}>", flush=True)
-        g.save(x, pathlib.Path("voice/lumi/takes") / f"{f}_{i+1}.mp3")
+        g.save(x, (g.OUT / "takes") / f"{f}_{i+1}.mp3")
         if top is None or s > top[0]: top = (s, x, i + 1)
     g.save(top[1], V / f"{f}.mp3"); print("SH pick", f, top[2])
 print("credits", g.spent)
