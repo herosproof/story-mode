@@ -32,7 +32,18 @@ def norm(s):
     s = re.sub(r"\bp\.? ?e\b\.?", "pe", s)
     s = re.sub(r"\bu\.? ?k\b\.?", "uk", s)
     w = re.sub(r"[^a-z0-9é ]", "", re.sub(r"[-–—,.!?…]", " ", s)).split()
-    w = [NUM.get(x, x) for x in w]
+    def digits(x):
+        if not x.isdigit() or not 0 < int(x) < 1000:
+            return x
+        n, o = int(x), ""
+        ones = "x one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
+        tens = "x x twenty thirty forty fifty sixty seventy eighty ninety".split()
+        if n > 99:
+            o, n = ones[n // 100] + "hundred", n % 100
+        if n > 19:
+            o, n = o + tens[n // 10], n % 10
+        return o + (ones[n] if n else "")
+    w = [digits(NUM.get(x, x)) for x in w]
     groups = {x.lower(): g[0].lower() for g in SAME for x in g}
     return "".join(groups.get(x, x) for x in w)
 
