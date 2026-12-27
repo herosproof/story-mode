@@ -1,0 +1,257 @@
+{
+"credits": 545,
+"takes": [
+{
+"id": "n",
+"take": 1,
+"how": "nuh",
+"dur": 0.61,
+"want": "nə",
+"got": "naːh",
+"score": 0.4
+},
+{
+"id": "n",
+"take": 2,
+"how": "nuh",
+"dur": 0.66,
+"want": "nə",
+"got": "naː",
+"score": 0.5
+},
+{
+"id": "l",
+"take": 1,
+"how": "luh",
+"dur": 0.57,
+"want": "lə",
+"got": "la",
+"score": 0.5
+},
+{
+"id": "l",
+"take": 2,
+"how": "luh",
+"dur": 0.6,
+"want": "lə",
+"got": "la",
+"score": 0.5
+},
+{
+"id": "m",
+"take": 1,
+"how": "muh",
+"dur": 0.52,
+"want": "mə",
+"got": "ma",
+"score": 0.5
+},
+{
+"id": "m",
+"take": 2,
+"how": "muh",
+"dur": 0.55,
+"want": "mə",
+"got": "ba",
+"score": 0.0
+},
+{
+"id": "v",
+"take": 1,
+"how": "vuh",
+"dur": 0.52,
+"want": "və",
+"got": "va",
+"score": 0.5
+},
+{
+"id": "v",
+"take": 2,
+"how": "vuh",
+"dur": 0.58,
+"want": "və",
+"got": "va",
+"score": 0.5
+},
+{
+"id": "r",
+"take": 1,
+"how": "ruh",
+"dur": 0.54,
+"want": "ɹə",
+"got": "ɹa",
+"score": 0.5
+},
+{
+"id": "r",
+"take": 2,
+"how": "ruh",
+"dur": 0.57,
+"want": "ɹə",
+"got": "ɹa",
+"score": 0.5
+},
+{
+"id": "l",
+"take": 3,
+"how": "luh",
+"dur": 0.88,
+"want": "lə",
+"got": "laː",
+"score": 0.5
+},
+{
+"id": "l",
+"take": 4,
+"how": "luh",
+"dur": 0.81,
+"want": "lə",
+"got": "laː",
+"score": 0.5
+},
+{
+"id": "m",
+"take": 3,
+"how": "muh",
+"dur": 0.6,
+"want": "mə",
+"got": "ma",
+"score": 0.5
+},
+{
+"id": "m",
+"take": 4,
+"how": "muh",
+"dur": 0.71,
+"want": "mə",
+"got": "maː",
+"score": 0.5
+},
+{
+"id": "v",
+"take": 3,
+"how": "vuh",
+"dur": 0.64,
+"want": "və",
+"got": "va",
+"score": 0.5
+},
+{
+"id": "v",
+"take": 4,
+"how": "vuh",
+"dur": 0.69,
+"want": "və",
+"got": "ðaː",
+"score": 0.0
+},
+{
+"id": "n",
+"take": 3,
+"how": "nuh",
+"dur": 0.54,
+"want": "nə",
+"got": "na",
+"score": 0.5
+},
+{
+"id": "n",
+"take": 4,
+"how": "nuh",
+"dur": 0.6,
+"want": "nə",
+"got": "naː",
+"score": 0.5
+},
+{
+"id": "r",
+"take": 3,
+"how": "ruh",
+"dur": 0.6,
+"want": "ɹə",
+"got": "aː",
+"score": 0.0
+},
+{
+"id": "r",
+"take": 4,
+"how": "ruh",
+"dur": 0.65,
+"want": "ɹə",
+"got": "ɹaː",
+"score": 0.5
+},
+{
+"id": "uu",
+"take": 1,
+"how": "word",
+"dur": 0.83,
+"want": "ʊ",
+"got": "ɡd",
+"score": 0.0
+},
+{
+"id": "uu",
+"take": 2,
+"how": "word",
+"dur": 0.88,
+"want": "ʊ",
+"got": "hɑd",
+"score": 0.0
+},
+{
+"id": "uu",
+"take": 3,
+"how": "word",
+"dur": 0.83,
+"want": "ʊ",
+"got": "wʉd",
+"score": 0.0
+},
+{
+"id": "uu",
+"take": 4,
+"how": "word",
+"dur": 0.76,
+"want": "ʊ",
+"got": "ʃød",
+"score": 0.0
+},
+{
+"id": "uu",
+"take": 5,
+"how": "word",
+"dur": 1.39,
+"want": "ʊ",
+"got": "aːd",
+"score": 0.0
+},
+{
+"id": "uu",
+"take": 6,
+"how": "word",
+"dur": 1.18,
+"want": "ʊ",
+"got": "kʌd",
+"score": 0.0
+},
+{
+"id": "uu",
+"take": 7,
+"how": "word",
+"dur": 1.13,
+"want": "ʊ",
+"got": "ɡd",
+"score": 0.0
+},
+{
+"id": "uu",
+"take": 8,
+"how": "word",
+"dur": 0.73,
+"want": "ʊ",
+"got": "bʌk",
+"score": 0.0
+}
+]
+}
