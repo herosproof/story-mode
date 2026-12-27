@@ -2,23 +2,26 @@
  "must": {},
  "maybe": [],
  "after": "",
- "shout": {},
- "variants": {},
- "takes": {
-  "okinawa": {
-   "says": [
-    "Okinawa",
-    "Okinawa",
-    "Okinawa",
-    "/okinaːwa/",
-    "/ˌoʊkɪˈnɑːwə/"
-   ],
-   "with": [
-    "Osaka",
-    "Tokyo",
-    "Kyoto"
-   ],
-   "text": "Okinawa"
+ "shout": {
+  "ready_go_a": {
+   "say": "[excited] Ready?! [shouting] GO!!!",
+   "check": "Ready? Go!",
+   "max": 2.6,
+   "takes": 3
+  },
+  "ready_go_b": {
+   "say": "[shouting with excitement] READY... GO!!",
+   "check": "Ready? Go!",
+   "max": 2.6,
+   "takes": 3
+  },
+  "ready_go_c": {
+   "say": "[playful, bursting with energy] Reeeady... GOOO!",
+   "check": "Ready? Go!",
+   "max": 2.8,
+   "takes": 3
   }
- }
+ },
+ "variants": {},
+ "takes": {}
 }
