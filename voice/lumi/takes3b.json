@@ -1,0 +1,269 @@
+{
+"characters": 458,
+"takes": [
+{
+"id": "letter_j",
+"take": 11,
+"got": "tɕai5",
+"want": "dʒeɪ",
+"score": -0.25,
+"dur": 0.79
+},
+{
+"id": "letter_r",
+"take": 11,
+"got": "ɑ",
+"want": "ɑːɹ",
+"score": 0.57,
+"dur": 0.77
+},
+{
+"id": "letter_f",
+"take": 11,
+"got": "ɑθ",
+"want": "ɛf",
+"score": -0.25,
+"dur": 0.78
+},
+{
+"id": "letter_k",
+"take": 11,
+"got": "kɑu5",
+"want": "keɪ",
+"score": 0.29,
+"dur": 0.86
+},
+{
+"id": "letter_q",
+"take": 11,
+"got": "k",
+"want": "kjuː",
+"score": 0.5,
+"dur": 0.97
+},
+{
+"id": "letter_a",
+"take": 11,
+"got": "ai",
+"want": "eɪ",
+"score": -0.25,
+"dur": 1.56
+},
+{
+"id": "letter_s",
+"take": 11,
+"got": "aːs",
+"want": "ɛs",
+"score": 0.25,
+"dur": 1.15
+},
+{
+"id": "letter_n",
+"take": 11,
+"got": "aːn",
+"want": "ɛn",
+"score": 0.25,
+"dur": 0.81
+},
+{
+"id": "letter_m",
+"take": 11,
+"got": "a",
+"want": "ɛm",
+"score": -0.25,
+"dur": 0.78
+},
+{
+"id": "letter_v",
+"take": 11,
+"got": "ðiː",
+"want": "viː",
+"score": 0.25,
+"dur": 0.74
+},
+{
+"id": "word_berry",
+"take": 11,
+"got": "bɛɹi",
+"want": "bɛɹi",
+"score": 1.0,
+"dur": 0.75
+},
+{
+"id": "word_vase",
+"take": 11,
+"got": "ðaɪs",
+"want": "veɪs",
+"score": 0.25,
+"dur": 0.88
+},
+{
+"id": "letter_n",
+"take": 12,
+"got": "aːn",
+"want": "ɛn",
+"score": 0.25,
+"dur": 0.99
+},
+{
+"id": "letter_s",
+"take": 12,
+"got": "as",
+"want": "ɛs",
+"score": 0.25,
+"dur": 0.83
+},
+{
+"id": "letter_j",
+"take": 12,
+"got": "dʒaː",
+"want": "dʒeɪ",
+"score": 0.57,
+"dur": 0.73
+},
+{
+"id": "letter_k",
+"take": 12,
+"got": "kaː",
+"want": "keɪ",
+"score": 0.4,
+"dur": 0.81
+},
+{
+"id": "letter_q",
+"take": 12,
+"got": "kuː",
+"want": "kjuː",
+"score": 0.8,
+"dur": 0.83
+},
+{
+"id": "letter_a",
+"take": 12,
+"got": "aː",
+"want": "eɪ",
+"score": -0.25,
+"dur": 0.61
+},
+{
+"id": "letter_m",
+"take": 12,
+"got": "ʔa",
+"want": "ɛm",
+"score": -0.25,
+"dur": 0.67
+},
+{
+"id": "letter_r",
+"take": 12,
+"got": "",
+"want": "ɑːɹ",
+"score": -0.35,
+"dur": 0.78
+},
+{
+"id": "letter_f",
+"take": 12,
+"got": "ɑθ",
+"want": "ɛf",
+"score": -0.25,
+"dur": 0.71
+},
+{
+"id": "letter_v",
+"take": 12,
+"got": "viː",
+"want": "viː",
+"score": 1.0,
+"dur": 0.9
+},
+{
+"id": "word_vase",
+"take": 12,
+"got": "vaɪs",
+"want": "veɪs",
+"score": 0.75,
+"dur": 0.77
+},
+{
+"id": "letter_s",
+"take": 13,
+"got": "ɛs",
+"want": "ɛs",
+"score": 1.0,
+"dur": 0.72
+},
+{
+"id": "letter_k",
+"take": 13,
+"got": "keɪ",
+"want": "keɪ",
+"score": 1.0,
+"dur": 0.76
+},
+{
+"id": "letter_f",
+"take": 13,
+"got": "ɑs",
+"want": "ɛf",
+"score": -0.25,
+"dur": 0.64
+},
+{
+"id": "letter_m",
+"take": 13,
+"got": "an",
+"want": "ɛm",
+"score": -0.25,
+"dur": 0.8
+},
+{
+"id": "letter_r",
+"take": 13,
+"got": "ɑ",
+"want": "ɑːɹ",
+"score": 0.57,
+"dur": 0.78
+},
+{
+"id": "letter_a",
+"take": 13,
+"got": "aɪt",
+"want": "eɪ",
+"score": 0.15,
+"dur": 0.62
+},
+{
+"id": "letter_q",
+"take": 13,
+"got": "kuː",
+"want": "kjuː",
+"score": 0.8,
+"dur": 0.74
+},
+{
+"id": "letter_j",
+"take": 13,
+"got": "diːdʒaɪaɪ",
+"want": "dʒeɪ",
+"score": 0.5,
+"dur": 1.49
+},
+{
+"id": "letter_n",
+"take": 13,
+"got": "aːn",
+"want": "ɛn",
+"score": 0.25,
+"dur": 0.71
+},
+{
+"id": "word_vase",
+"take": 13,
+"got": "vaːz",
+"want": "veɪs",
+"score": 0.29,
+"dur": 0.93
+}
+]
+}
