@@ -19,14 +19,14 @@ jobs:
           command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
       - env:
           ELEVEN_API_KEY: ${{ secrets.ELEVEN_API_KEY }}
-        run: python -u gen_lumi.py
+        run: python -u gen_story.py
       - if: always()
         run: |
           git config user.name "hp-voice-bot"
           git config user.email "actions@users.noreply.github.com"
-          mkdir -p voice/lumi
-          git add -A voice/lumi
+          mkdir -p voice/story
+          git add -A voice/story
           git diff --cached --quiet && exit 0
-          git commit -m "🎙️ Record Lumi's shared practice voice"
+          git commit -m "🎙️ Record Lumi's missing Story Mode clips (side branch)"
           git pull --rebase
           git push
