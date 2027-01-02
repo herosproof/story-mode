@@ -25,7 +25,7 @@ jobs:
           sudo apt-get update && sudo apt-get install -y ffmpeg espeak-ng
       - env:
           ELEVEN_API_KEY: ${{ secrets.ELEVEN_API_KEY }}
-        run: python -u gen_lumi.py
+        run: python -u gen_us_letters.py
       - if: always()
         run: |
           git config user.name "hp-voice-bot"
@@ -36,6 +36,3 @@ jobs:
           git commit -m "Record American Lumi (side branch)"
           git pull --rebase
           git push
-      - if: always()
-        continue-on-error: true
-        run: python -u check_lumi.py
